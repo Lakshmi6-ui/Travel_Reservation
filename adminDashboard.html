@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="dashboardstyle.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <h2>Travel Admin</h2>
+        <a href="#">Dashboard</a>
+        <a href="#">Manage Trips</a>
+        <a href="#">Add Trip</a>
+        <a href="#">View Bookings</a>
+        <a href="#">Users</a>
+        <a href="adminLogin.html">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <h1>Admin Dashboard</h1>
+        </div>
+
+        <!-- Cards -->
+        <div class="cards">
+            <div class="card">
+                <h3>Total Trips</h3>
+                <p>12</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Bookings</h3>
+                <p>45</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Users</h3>
+                <p>20</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Trips</title>
+    <link rel="stylesheet" href="viewTripsStyle.css">
+</head>
+<body>
+
+<header>
+    <h1>Available Trips</h1>
+</header>
+
+<div class="container">
+
+    <!-- Filter Buttons -->
+    <div class="filters">
+        <button onclick="filterTrips('all')">All</button>
+        <button onclick="filterTrips('Bus')">Bus</button>
+        <button onclick="filterTrips('Train')">Train</button>
+    </div>
+
+    <!-- Search -->
+    <input type="text" id="searchInput" placeholder="Search by source or destination..." onkeyup="searchTrips()">
+
+    <!-- Trips Table -->
+    <table id="tripTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Seats</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr data-type="Bus">
+                <td>1</td>
+                <td>Bus</td>
+                <td>Bangalore</td>
+                <td>Mysore</td>
+                <td>10</td>
+                <td>₹300</td>
+                <td><button class="book-btn">Book</button></td>
+            </tr>
+
+            <tr data-type="Train">
+                <td>2</td>
+                <td>Train</td>
+                <td>Mumbai</td>
+                <td>Delhi</td>
+                <td>20</td>
+                <td>₹800</td>
+                <td><button class="book-btn">Book</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+function filterTrips(type) {
+    let rows = document.querySelectorAll("#tripTable tbody tr");
+    rows.forEach(row => {
+        if (type === "all" || row.getAttribute("data-type") === type) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    });
+}
+
+function searchTrips() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll("#tripTable tbody tr");
+
+    rows.forEach(row => {
+        let source = row.cells[2].innerText.toLowerCase();
+        let destination = row.cells[3].innerText.toLowerCase();
+
+        if (source.includes(input) || destination.includes(input)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
